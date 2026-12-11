@@ -5,6 +5,62 @@
 //  Modal: <dialog> + showModal() → top layer, no pelea z-index
 // ============================================================
 
+// ── Entrada principal ───────────────────────────────────────
+function renderizarScaRoom() {
+  limpiarEscape();
+
+  escapeTiempoRestante = ESCAPE_DURACION_SEG;
+  escapeEstado = {
+    resueltos: [false, false, false, false, false],
+    iniciado: false,
+    finalizado: false,
+  };
+
+  const contenido = document.getElementById("contenido");
+  if (!contenido) return;
+
+  contenido.innerHTML = `
+    <h2>La Caja de los Recuerdos</h2>
+    <div class="sm-banner" role="note">
+      <p><b>Misión:</b> la familia Ramírez acaba de perder a don Julián y la caja
+      de sus recuerdos no se abre sin el. Explora los 5 objetos,
+      resuelve cada reto y abre la caja antes de que llegue la familia.
+      Tiempo máximo: <b>12 minutos</b>.</p>
+    </div>
+
+    <div id="esc-portada" class="esc-portada">
+      <div class="esc-portada-card">
+        <p class="esc-kicker">Escape Room digital · Duelo y tanatología</p>
+        <h3 class="esc-portada-titulo">La Caja de los Recuerdos</h3>
+        <p class="esc-portada-texto">Cinco objetos guardan la historia de una familia.
+        Cada uno esconde una pista sobre el duelo, la ética y el acompañamiento.
+        Solo cuando reúnas las 5 letras podrás abrir la caja.</p>
+        <div class="esc-portada-meta">
+          <span>🎯 Identificar conceptos del duelo y la tanatología</span>
+          <span>⏱️ 12 minutos</span>
+          <span>🧩 5 retos + desafío final</span>
+        </div>
+        <button type="button" class="era-chip esc-btn-entrar" onclick="iniciarEscape()">
+          Entrar a la habitación →
+        </button>
+      </div>
+    </div>
+
+    <div id="esc-juego" hidden>
+      <div class="esc-hud">
+        <div class="esc-timer" id="esc-timer" aria-label="Tiempo restante">12:00</div>
+        <div class="esc-letras" id="esc-letras" aria-label="Letras conseguidas">
+          <span class="esc-letra" data-i="0">_</span>
+          <span class="esc-letra" data-i="1">_</span>
+          <span class="esc-letra" data-i="2">_</span>
+          <span class="esc-letra" data-i="3">_</span>
+          <span class="esc-letra" data-i="4">_</span>
+        </div>
+      </div>
+      <div class="esc-objetos" id="esc-objetos"></div>
+    </div>
+  `;
+}
 const ESCAPE_DURACION_SEG = 12 * 60;
 
 let escapeTimerId = null;
@@ -73,63 +129,6 @@ const ESCAPE_RETOS = [
     pista: "Privacidad, consentimiento y dignidad.",
   },
 ];
-
-// ── Entrada principal ───────────────────────────────────────
-function renderizarScaRoom() {
-  limpiarEscape();
-
-  escapeTiempoRestante = ESCAPE_DURACION_SEG;
-  escapeEstado = {
-    resueltos: [false, false, false, false, false],
-    iniciado: false,
-    finalizado: false,
-  };
-
-  const contenido = document.getElementById("contenido");
-  if (!contenido) return;
-
-  contenido.innerHTML = `
-    <h2>La Caja de los Recuerdos</h2>
-    <div class="sm-banner" role="note">
-      <p><b>Misión:</b> la familia Ramírez acaba de perder a don Julián y la caja
-      de sus recuerdos no se abre sin el. Explora los 5 objetos,
-      resuelve cada reto y abre la caja antes de que llegue la familia.
-      Tiempo máximo: <b>12 minutos</b>.</p>
-    </div>
-
-    <div id="esc-portada" class="esc-portada">
-      <div class="esc-portada-card">
-        <p class="esc-kicker">Escape Room digital · Duelo y tanatología</p>
-        <h3 class="esc-portada-titulo">La Caja de los Recuerdos</h3>
-        <p class="esc-portada-texto">Cinco objetos guardan la historia de una familia.
-        Cada uno esconde una pista sobre el duelo, la ética y el acompañamiento.
-        Solo cuando reúnas las 5 letras podrás abrir la caja.</p>
-        <div class="esc-portada-meta">
-          <span>🎯 Identificar conceptos del duelo y la tanatología</span>
-          <span>⏱️ 12 minutos</span>
-          <span>🧩 5 retos + desafío final</span>
-        </div>
-        <button type="button" class="era-chip esc-btn-entrar" onclick="iniciarEscape()">
-          Entrar a la habitación →
-        </button>
-      </div>
-    </div>
-
-    <div id="esc-juego" hidden>
-      <div class="esc-hud">
-        <div class="esc-timer" id="esc-timer" aria-label="Tiempo restante">12:00</div>
-        <div class="esc-letras" id="esc-letras" aria-label="Letras conseguidas">
-          <span class="esc-letra" data-i="0">_</span>
-          <span class="esc-letra" data-i="1">_</span>
-          <span class="esc-letra" data-i="2">_</span>
-          <span class="esc-letra" data-i="3">_</span>
-          <span class="esc-letra" data-i="4">_</span>
-        </div>
-      </div>
-      <div class="esc-objetos" id="esc-objetos"></div>
-    </div>
-  `;
-}
 
 function iniciarEscape() {
   if (!escapeEstado) return;
