@@ -761,6 +761,66 @@ select:focus-visible, label:focus-visible {
   75%      { transform: translateX(6px); }
 }
 
+/* ── 418 I'm a teapot ─────────────────────────────────────── */
+.teapot-wrap {
+  text-align: center;
+  margin: 24px auto 8px;
+  max-width: 420px;
+}
+.teapot {
+  position: relative;
+  display: inline-block;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 50%;
+  width: 110px; height: 110px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 250ms, transform 200ms;
+  margin-bottom: 12px;
+}
+.teapot:hover { border-color: var(--accent); transform: scale(1.04); }
+.teapot.pours { animation: teapot-tilt 600ms ease; }
+.teapot-emoji {
+  font-size: 56px; line-height: 1;
+  display: block; padding-top: 22px;
+}
+.teapot-vapor {
+  position: absolute; top: 8px; left: 50%;
+  color: var(--text-faint); font-size: 16px; font-weight: bold;
+  transform: translateX(-50%);
+  opacity: 0;
+  animation: teapot-vapor 3s ease-in-out infinite;
+  pointer-events: none;
+}
+.teapot-vapor.t2 { animation-delay: 1s; left: 38%; }
+.teapot-vapor.t3 { animation-delay: 2s; left: 62%; }
+
+.prince .page-content .teapot-msg {
+  color: var(--subheading);
+  font-size: 14px;
+  text-align: center !important;
+  margin: 8px 0;
+  min-height: 2.4em;
+}
+.prince .page-content .teapot-nota {
+  color: var(--text-faint);
+  font-size: 11px;
+  text-align: center !important;
+  font-style: italic;
+  margin-top: 4px;
+}
+@keyframes teapot-vapor {
+  0%   { opacity: 0; transform: translate(-50%, 0)   scale(.8); }
+  40%  { opacity: .7; transform: translate(-50%, -8px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -16px) scale(.9); }
+}
+@keyframes teapot-tilt {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(-12deg); }
+  60%      { transform: rotate(6deg); }
+}
+
 /* ── Móvil ────────────────────────────────────────────────── */
 @media (max-width: 600px) {
   :root { --pad: 8px; }
