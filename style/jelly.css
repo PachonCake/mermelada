@@ -662,6 +662,105 @@ select:focus-visible, label:focus-visible {
 .sm-tel { color: var(--link); text-decoration: none; font-weight: bold; }
 .sm-tel:hover { color: var(--link-hover); text-decoration: underline; }
 
+/* ── Escape Room · La Caja de los Recuerdos ──────────────── */
+.esc-wrap { margin-top: 4px; }
+.esc-head {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 10px; flex-wrap: wrap; margin-bottom: 8px;
+}
+.esc-titulo { color: var(--subheading); font-size: 14px; font-weight: 600; }
+.esc-hud { display: flex; gap: 10px; align-items: center; }
+.esc-timer {
+  font-variant-numeric: tabular-nums; font-weight: 700; font-size: 13px;
+  background: var(--surface-2); border: 1px solid var(--border-soft);
+  border-radius: 6px; padding: 3px 10px; color: var(--subheading);
+}
+.esc-timer.timeup { color: var(--info-text); border-color: var(--info-border); background: var(--info-bg); }
+.esc-letras { display: flex; gap: 4px; }
+.esc-letra {
+  width: 22px; height: 28px; display: grid; place-items: center;
+  background: var(--surface-2); border: 1px solid var(--border-soft);
+  border-radius: 4px; font-weight: 700; font-size: 13px; color: var(--text-dim);
+  transition: 250ms;
+}
+.esc-letra.filled { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.esc-objetos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+@media (max-width: 520px) { .esc-objetos { grid-template-columns: repeat(2, 1fr); } }
+.esc-objeto {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 14px 8px; background: var(--surface-2);
+  border: 1px solid var(--border-soft); border-radius: 6px;
+  cursor: pointer; font-family: inherit; color: var(--text);
+  transition: border-color 250ms, transform 200ms;
+}
+.esc-objeto:hover { border-color: var(--accent-2); }
+.esc-objeto.solved { border-color: var(--accent); }
+.esc-objeto-icono { font-size: 28px; line-height: 1; }
+.esc-objeto-nombre { font-size: 12px; font-weight: 600; color: var(--subheading); text-align: center; }
+.esc-objeto-estado { font-size: 10px; color: var(--text-dim); }
+.esc-objeto.solved .esc-objeto-estado { color: var(--accent); font-weight: 600; }
+.esc-objeto.box { grid-column: 1 / -1; border-style: dashed; }
+.esc-objeto.box.ready {
+  border-style: solid; border-color: var(--accent);
+  animation: esc-pulse 1.8s infinite;
+}
+@keyframes esc-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50%      { box-shadow: 0 0 0 6px var(--info-bg); }
+}
+
+.esc-panel { margin-top: 10px; }
+.esc-panel:empty { display: none; }
+.esc-opciones { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.esc-opcion {
+  padding: 10px 12px; text-align: left; background: var(--surface-2);
+  border: 1px solid var(--border-soft); border-radius: 6px;
+  cursor: pointer; font-family: inherit; color: var(--text); font-size: 13px;
+  transition: border-color 200ms, background 200ms;
+}
+.esc-opcion:hover { border-color: var(--accent-2); }
+.esc-opcion.wrong { border-color: var(--info-border); background: var(--info-bg); animation: esc-shake .35s; }
+.esc-opcion:disabled { cursor: default; opacity: .55; }
+.esc-feedback {
+  margin-top: 8px; padding: 8px 10px; border-radius: 6px;
+  font-size: 12px; display: none;
+}
+.esc-feedback.success {
+  display: block; border: 1px solid var(--accent);
+  background: var(--surface-2); color: var(--accent); font-weight: 600;
+}
+.esc-feedback.hint, .esc-feedback.error {
+  display: block; background: var(--info-bg); color: var(--info-text);
+  border-left: 3px solid var(--info-border);
+}
+.esc-acciones { margin-top: 10px; display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.esc-code-input {
+  width: 100%; font-size: 22px; letter-spacing: 0.4em; text-align: center;
+  padding: 10px; border: 1px solid var(--border-soft); border-radius: 6px;
+  background: var(--surface-2); color: var(--text); font-family: inherit;
+  font-weight: 700; text-transform: uppercase; margin-top: 6px;
+}
+.esc-code-input:focus { outline: none; border-color: var(--accent); }
+.esc-code-input.wrong { border-color: var(--info-border); background: var(--info-bg); animation: esc-shake .35s; }
+.esc-final-msg {
+  margin-top: 10px; padding: 10px 12px; background: var(--info-bg);
+  border-radius: 0 6px 6px 0; border-left: 3px solid var(--info-border);
+}
+.prince .page-content .esc-final-msg p { color: var(--info-text); font-size: 13px; margin: 4px 0; text-align: left; }
+.esc-reflect {
+  width: 100%; min-height: 70px; margin-top: 8px; padding: 10px;
+  border: 1px solid var(--border-soft); border-radius: 6px;
+  background: var(--surface-2); color: var(--text); font-family: inherit;
+  font-size: 13px; resize: vertical;
+}
+.esc-reflect:focus { outline: none; border-color: var(--accent); }
+@keyframes esc-shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-6px); }
+  75%      { transform: translateX(6px); }
+}
+
 /* ── Móvil ────────────────────────────────────────────────── */
 @media (max-width: 600px) {
   :root { --pad: 8px; }
