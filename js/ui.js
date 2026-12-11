@@ -223,6 +223,7 @@ function cargar(pagina) {
     case "nom":           renderizarNom();           break;
     case "salud-mental":  renderizarSaludMental();   break;
     case "scaroom":           renderizarScaRoom();           break;
+    case "teapot":           renderizarTeaPot();           break;
 
     default:
       contenido.innerHTML = `<h2>404. Oops&excl;</2><h3>PAGE NOT FOUND&excl;</h3>`;
