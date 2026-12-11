@@ -4,6 +4,49 @@
 //  Sigue el patrón del resto del proyecto.
 // ============================================================
 
+// ── Render principal ────────────────────────────────────────
+function renderizarEscapeDuelo() {
+  if (escapeTimerId) { clearInterval(escapeTimerId); escapeTimerId = null; }
+  escapeTiempoRestante = ESCAPE_DURACION_SEG;
+  escapeEstado = { resueltos: [false, false, false, false, false], iniciado: false, finalizado: false };
+
+  const contenido = document.getElementById("contenido");
+  if (!contenido) return;
+
+  contenido.innerHTML = `
+    <h2>Escape Room · La Caja de los Recuerdos</h2>
+    <div class="sm-banner" role="note">
+      <p><b>Misión:</b> la familia Ramírez acaba de perder a don Julián y la caja
+      de sus recuerdos no se abre sin el <b>Código CALMA</b>. Explora los 5 objetos,
+      resuelve cada reto y abre la caja antes de que llegue la familia.
+      Tiempo máximo: <b>12 minutos</b>.</p>
+    </div>
+    <div class="esc-wrap">
+      <div class="esc-head">
+        <div class="esc-titulo">🗝️ Habitación de los recuerdos</div>
+        <div class="esc-hud">
+          <div class="esc-timer" id="esc-timer" aria-label="Tiempo restante">12:00</div>
+          <div class="esc-letras" id="esc-letras" aria-label="Letras conseguidas">
+            <span class="esc-letra" data-i="0">_</span>
+            <span class="esc-letra" data-i="1">_</span>
+            <span class="esc-letra" data-i="2">_</span>
+            <span class="esc-letra" data-i="3">_</span>
+            <span class="esc-letra" data-i="4">_</span>
+          </div>
+        </div>
+      </div>
+      <div class="esc-objetos" id="esc-objetos"></div>
+      <div class="esc-panel" id="esc-panel" aria-live="polite"></div>
+    </div>
+  `;
+
+  renderizarObjetosEscape();
+  actualizarLetrasEscape();
+  actualizarTimerEscape();
+  iniciarTimerEscape();
+}
+
+//────────
 const ESCAPE_DURACION_SEG = 12 * 60;
 
 let escapeTimerId = null;
@@ -72,48 +115,6 @@ const ESCAPE_RETOS = [
     pista: "Privacidad, consentimiento y dignidad.",
   },
 ];
-
-// ── Render principal ────────────────────────────────────────
-function renderizarEscapeDuelo() {
-  if (escapeTimerId) { clearInterval(escapeTimerId); escapeTimerId = null; }
-  escapeTiempoRestante = ESCAPE_DURACION_SEG;
-  escapeEstado = { resueltos: [false, false, false, false, false], iniciado: false, finalizado: false };
-
-  const contenido = document.getElementById("contenido");
-  if (!contenido) return;
-
-  contenido.innerHTML = `
-    <h2>Escape Room · La Caja de los Recuerdos</h2>
-    <div class="sm-banner" role="note">
-      <p><b>Misión:</b> la familia Ramírez acaba de perder a don Julián y la caja
-      de sus recuerdos no se abre sin el <b>Código CALMA</b>. Explora los 5 objetos,
-      resuelve cada reto y abre la caja antes de que llegue la familia.
-      Tiempo máximo: <b>12 minutos</b>.</p>
-    </div>
-    <div class="esc-wrap">
-      <div class="esc-head">
-        <div class="esc-titulo">🗝️ Habitación de los recuerdos</div>
-        <div class="esc-hud">
-          <div class="esc-timer" id="esc-timer" aria-label="Tiempo restante">12:00</div>
-          <div class="esc-letras" id="esc-letras" aria-label="Letras conseguidas">
-            <span class="esc-letra" data-i="0">_</span>
-            <span class="esc-letra" data-i="1">_</span>
-            <span class="esc-letra" data-i="2">_</span>
-            <span class="esc-letra" data-i="3">_</span>
-            <span class="esc-letra" data-i="4">_</span>
-          </div>
-        </div>
-      </div>
-      <div class="esc-objetos" id="esc-objetos"></div>
-      <div class="esc-panel" id="esc-panel" aria-live="polite"></div>
-    </div>
-  `;
-
-  renderizarObjetosEscape();
-  actualizarLetrasEscape();
-  actualizarTimerEscape();
-  iniciarTimerEscape();
-}
 
 // ── Habitación ──────────────────────────────────────────────
 function renderizarObjetosEscape() {
