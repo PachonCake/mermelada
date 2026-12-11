@@ -225,6 +225,6 @@ function cargar(pagina) {
     case "scaroom":           renderizarScaRoom();           break;
 
     default:
-      contenido.innerHTML = `<h2>404</2><h3>Oops&excl;</h3><br><h5>PAGE NOT FOUND</h5>`;
+      contenido.innerHTML = `<h2>404. Oops&excl;</2><h3>PAGE NOT FOUND&excl;</h3>`;
   }
 }
