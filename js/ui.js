@@ -222,7 +222,7 @@ function cargar(pagina) {
     case "farmacologia":  renderizarFarmacologia();  break;
     case "nom":           renderizarNom();           break;
     case "salud-mental":  renderizarSaludMental();   break;
-    case "nom":           renderizarNom();           break;
+    case "scaroom":           renderizarScaRoom();           break;
 
     default:
       contenido.innerHTML = `<h2>404</2><h3>Oops&excl;</h3><br><h5>PAGE NOT FOUND</h5>`;
