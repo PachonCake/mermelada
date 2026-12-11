@@ -1,52 +1,10 @@
 // ============================================================
 //  Escape Room — La Caja de los Recuerdos · Código CALMA
-//  Tema: duelo y tanatología · Duración: 12 minutos
-//  Sigue el patrón del resto del proyecto.
+//  Versión con ventana emergente (<dialog> nativo)
+//  Patrón: renderizarX() → inyecta en #contenido
+//  Modal: <dialog> + showModal() → top layer, no pelea z-index
 // ============================================================
 
-// ── Render principal ────────────────────────────────────────
-function renderizarScaRoom() {
-  if (escapeTimerId) { clearInterval(escapeTimerId); escapeTimerId = null; }
-  escapeTiempoRestante = ESCAPE_DURACION_SEG;
-  escapeEstado = { resueltos: [false, false, false, false, false], iniciado: false, finalizado: false };
-
-  const contenido = document.getElementById("contenido");
-  if (!contenido) return;
-
-  contenido.innerHTML = `
-    <h2>La Caja de los Recuerdos</h2>
-        <div class="esc-titulo">🗝️ Habitación de los recuerdos</div>
-        <div class="esc-hud">
-          <div class="esc-timer" id="esc-timer" aria-label="Tiempo restante">12:00</div>
-          <div class="esc-letras" id="esc-letras" aria-label="Letras conseguidas">
-            <span class="esc-letra" data-i="0">_</span>
-            <span class="esc-letra" data-i="1">_</span>
-            <span class="esc-letra" data-i="2">_</span>
-            <span class="esc-letra" data-i="3">_</span>
-            <span class="esc-letra" data-i="4">_</span>
-          </div>
-        <div class="sm-banner" role="note">
-      <p><b>Misión:</b> la familia Ramírez acaba de perder a don Julián y la caja
-      de sus recuerdos no se abre sin el <b>Código CALMA</b>. Explora los 5 objetos,
-      resuelve cada reto y abre la caja antes de que llegue la familia.
-      Tiempo máximo: <b>12 minutos</b>.</p>
-    </div>
-    <div class="esc-wrap">
-      <div class="esc-head">
-        </div>
-      </div>
-      <div class="esc-objetos" id="esc-objetos"></div>
-      <div class="esc-panel" id="esc-panel" aria-live="polite"></div>
-    </div>
-  `;
-
-  renderizarObjetosEscape();
-  actualizarLetrasEscape();
-  actualizarTimerEscape();
-  iniciarTimerEscape();
-}
-
-//────────
 const ESCAPE_DURACION_SEG = 12 * 60;
 
 let escapeTimerId = null;
@@ -116,11 +74,82 @@ const ESCAPE_RETOS = [
   },
 ];
 
+// ── Entrada principal ───────────────────────────────────────
+function renderizarEscapeDuelo() {
+  limpiarEscape();
+
+  escapeTiempoRestante = ESCAPE_DURACION_SEG;
+  escapeEstado = {
+    resueltos: [false, false, false, false, false],
+    iniciado: false,
+    finalizado: false,
+  };
+
+  const contenido = document.getElementById("contenido");
+  if (!contenido) return;
+
+  contenido.innerHTML = `
+    <h2>Escape Room · La Caja de los Recuerdos</h2>
+    <div class="sm-banner" role="note">
+      <p><b>Misión:</b> la familia Ramírez acaba de perder a don Julián y la caja
+      de sus recuerdos no se abre sin el <b>Código CALMA</b>. Explora los 5 objetos,
+      resuelve cada reto y abre la caja antes de que llegue la familia.
+      Tiempo máximo: <b>12 minutos</b>.</p>
+    </div>
+
+    <div id="esc-portada" class="esc-portada">
+      <div class="esc-portada-card">
+        <p class="esc-kicker">Escape Room digital · Duelo y tanatología</p>
+        <h3 class="esc-portada-titulo">La Caja de los Recuerdos</h3>
+        <p class="esc-portada-texto">Cinco objetos guardan la historia de una familia.
+        Cada uno esconde una pista sobre el duelo, la ética y el acompañamiento.
+        Solo cuando reúnas las 5 letras podrás abrir la caja.</p>
+        <div class="esc-portada-meta">
+          <span>🎯 Identificar conceptos del duelo y la tanatología</span>
+          <span>⏱️ 12 minutos</span>
+          <span>🧩 5 retos + desafío final</span>
+        </div>
+        <button type="button" class="era-chip esc-btn-entrar" onclick="iniciarEscape()">
+          Entrar a la habitación →
+        </button>
+      </div>
+    </div>
+
+    <div id="esc-juego" hidden>
+      <div class="esc-hud">
+        <div class="esc-timer" id="esc-timer" aria-label="Tiempo restante">12:00</div>
+        <div class="esc-letras" id="esc-letras" aria-label="Letras conseguidas">
+          <span class="esc-letra" data-i="0">_</span>
+          <span class="esc-letra" data-i="1">_</span>
+          <span class="esc-letra" data-i="2">_</span>
+          <span class="esc-letra" data-i="3">_</span>
+          <span class="esc-letra" data-i="4">_</span>
+        </div>
+      </div>
+      <div class="esc-objetos" id="esc-objetos"></div>
+    </div>
+  `;
+}
+
+function iniciarEscape() {
+  if (!escapeEstado) return;
+  escapeEstado.iniciado = true;
+
+  const portada = document.getElementById("esc-portada");
+  const juego   = document.getElementById("esc-juego");
+  if (portada) portada.hidden = true;
+  if (juego)   juego.hidden = false;
+
+  renderizarObjetosEscape();
+  actualizarLetrasEscape();
+  actualizarTimerEscape();
+  iniciarTimerEscape();
+}
+
 // ── Habitación ──────────────────────────────────────────────
 function renderizarObjetosEscape() {
   const el = document.getElementById("esc-objetos");
   if (!el || !escapeEstado) return;
-
   const todos = escapeEstado.resueltos.every(Boolean);
 
   el.innerHTML = ESCAPE_RETOS.map((r, i) => `
@@ -170,7 +199,6 @@ function actualizarTimerEscape() {
 function iniciarTimerEscape() {
   if (escapeTimerId) return;
   escapeTimerId = setInterval(() => {
-    // Autolimpieza si el usuario navegó a otra sección
     if (!document.getElementById("esc-timer")) {
       clearInterval(escapeTimerId); escapeTimerId = null; return;
     }
@@ -182,40 +210,71 @@ function iniciarTimerEscape() {
   }, 1000);
 }
 
+// ── Modal (dialog) ─────────────────────────────────────────
+function abrirModalEscape(html) {
+  cerrarModalEscape();
+
+  const dlg = document.createElement("dialog");
+  dlg.id = "esc-modal";
+  dlg.className = "esc-modal";
+  dlg.setAttribute("aria-modal", "true");
+  dlg.innerHTML = `
+    <div class="esc-modal-card">
+      <button type="button" class="esc-modal-close" aria-label="Cerrar">✕</button>
+      <div id="esc-modal-body">${html}</div>
+    </div>
+  `;
+  document.body.appendChild(dlg);
+
+  dlg.querySelector(".esc-modal-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", () => dlg.remove());  // autolimpieza
+  dlg.showModal();
+}
+
+function cerrarModalEscape() {
+  const dlg = document.getElementById("esc-modal");
+  if (dlg && dlg.open) dlg.close();   // dispara "close" → remove()
+}
+
+function limpiarEscape() {
+  if (escapeTimerId) { clearInterval(escapeTimerId); escapeTimerId = null; }
+  cerrarModalEscape();
+}
+
 // ── Retos ───────────────────────────────────────────────────
 function abrirRetoEscape(idx) {
   if (!escapeEstado) return;
 
   if (escapeEstado.resueltos[idx]) {
-    mostrarPanelEscape(`
-      <div class="figura-card">
-        <div class="figura-nombre">✔ Reto ya resuelto</div>
-        <p class="figura-aporte">Ya obtuviste la letra <b>${ESCAPE_RETOS[idx].letra}</b>.
-        Continúa con los demás objetos o abre la caja.</p>
-      </div>
+    abrirModalEscape(`
+      <p class="esc-modal-kicker">Reto ya resuelto</p>
+      <h3 class="esc-modal-titulo">✔ ${ESCAPE_RETOS[idx].nombre}</h3>
+      <p class="esc-contexto">Ya obtuviste la letra <b>${ESCAPE_RETOS[idx].letra}</b>.
+      Continúa con los demás objetos o abre la caja si ya tienes las 5.</p>
       <div class="esc-acciones">
-        <button type="button" class="era-chip" onclick="cerrarPanelEscape()">← Volver</button>
+        <button type="button" class="era-chip" onclick="cerrarModalEscape()">← Volver</button>
       </div>
     `);
     return;
   }
 
   const r = ESCAPE_RETOS[idx];
-  mostrarPanelEscape(`
-    <div class="figura-card">
-      <div class="figura-nombre">${r.icono} Reto ${idx + 1} · ${r.nombre}</div>
-      <p class="figura-aporte">${r.contexto}</p>
-    </div>
-    <p style="font-size:13px;font-weight:600;margin:10px 0 4px">${r.pregunta}</p>
+  abrirModalEscape(`
+    <p class="esc-modal-kicker">Reto ${idx + 1} de 5</p>
+    <h3 class="esc-modal-titulo">${r.icono} ${r.nombre}</h3>
+    <p class="esc-contexto">${r.contexto}</p>
+    <p class="esc-pregunta">${r.pregunta}</p>
     <div class="esc-opciones" id="esc-opciones">
       ${r.opciones.map((o, oi) => `
-        <button type="button" class="esc-opcion" onclick="responderRetoEscape(${idx}, ${oi})">${o.t}</button>
+        <button type="button" class="esc-opcion"
+          onclick="responderRetoEscape(${idx}, ${oi})">${o.t}</button>
       `).join("")}
     </div>
     <div class="esc-feedback" id="esc-feedback" aria-live="polite"></div>
     <div class="esc-acciones">
       <button type="button" class="era-chip" onclick="mostrarPistaEscape(${idx})">💡 Pista</button>
-      <button type="button" class="era-chip" onclick="cerrarPanelEscape()">← Volver</button>
+      <button type="button" class="era-chip" onclick="cerrarModalEscape()">← Cerrar</button>
     </div>
   `);
 }
@@ -237,7 +296,7 @@ function responderRetoEscape(idx, opIdx) {
       escapeEstado.resueltos[idx] = true;
       actualizarLetrasEscape();
       renderizarObjetosEscape();
-      cerrarPanelEscape();
+      cerrarModalEscape();
     }, 1100);
   } else {
     const target = botones[opIdx];
@@ -265,32 +324,30 @@ function abrirCajaEscape() {
 
   if (!escapeEstado.resueltos.every(Boolean)) {
     const faltan = escapeEstado.resueltos.filter(x => !x).length;
-    mostrarPanelEscape(`
-      <div class="figura-card">
-        <div class="figura-nombre">🔒 La caja está bloqueada</div>
-        <p class="figura-aporte">Aún faltan <b>${faltan}</b> reto(s). Explora los
-        objetos pendientes para reunir las 5 letras del código.</p>
-      </div>
+    abrirModalEscape(`
+      <p class="esc-modal-kicker">Desafío final</p>
+      <h3 class="esc-modal-titulo">🔒 La caja está bloqueada</h3>
+      <p class="esc-contexto">Aún faltan <b>${faltan}</b> reto(s). Explora los
+      objetos pendientes para reunir las 5 letras del código.</p>
       <div class="esc-acciones">
-        <button type="button" class="era-chip" onclick="cerrarPanelEscape()">← Volver</button>
+        <button type="button" class="era-chip" onclick="cerrarModalEscape()">← Volver</button>
       </div>
     `);
     return;
   }
 
-  mostrarPanelEscape(`
-    <div class="figura-card">
-      <div class="figura-nombre">🎁 Desafío final · La Caja de los Recuerdos</div>
-      <p class="figura-aporte">El candado tiene 5 letras. Escribe la palabra que
-      resume lo que más necesita una familia en duelo.</p>
-    </div>
+  abrirModalEscape(`
+    <p class="esc-modal-kicker">Desafío final</p>
+    <h3 class="esc-modal-titulo">🎁 Abrir la Caja de los Recuerdos</h3>
+    <p class="esc-contexto">El candado tiene 5 letras. Escribe la palabra que
+    resume lo que más necesita una familia en duelo.</p>
     <input type="text" id="esc-code-input" class="esc-code-input"
-      maxlength="5" placeholder="_____" autocomplete="off" autocapitalize="characters"
-      aria-label="Código de 5 letras">
+      maxlength="5" placeholder="_____" autocomplete="off"
+      autocapitalize="characters" aria-label="Código de 5 letras">
     <div class="esc-feedback" id="esc-feedback" aria-live="polite"></div>
     <div class="esc-acciones">
       <button type="button" class="era-chip" onclick="validarCodigoEscape()">Abrir la caja</button>
-      <button type="button" class="era-chip" onclick="cerrarPanelEscape()">← Volver</button>
+      <button type="button" class="era-chip" onclick="cerrarModalEscape()">← Volver</button>
     </div>
   `);
 
@@ -315,20 +372,7 @@ function validarCodigoEscape() {
     if (escapeTimerId) { clearInterval(escapeTimerId); escapeTimerId = null; }
     fb.className = "esc-feedback success";
     fb.innerHTML = "✅ ¡Código correcto! La caja se abre...";
-    setTimeout(() => {
-      mostrarPanelEscape(`
-        <div class="esc-final-msg">
-          <p><b>🎁 Misión cumplida.</b> Has abierto la Caja de los Recuerdos.</p>
-          <p>La familia no necesita soluciones perfectas: necesita
-          <b>presencia, escucha, respeto y dignidad</b>.</p>
-          <p><b>Reto de cierre:</b> escribe en una frase cómo acompañarías a esta familia.</p>
-        </div>
-        <textarea class="esc-reflect" placeholder="Tu respuesta..."></textarea>
-        <div class="esc-acciones">
-          <button type="button" class="era-chip" onclick="renderizarEscapeDuelo()">Volver a jugar</button>
-        </div>
-      `);
-    }, 900);
+    setTimeout(() => mostrarFinalEscape(), 900);
   } else {
     fb.className = "esc-feedback error";
     fb.innerHTML = "❌ Ese no es el código. Revisa las letras que obtuviste en cada reto.";
@@ -337,15 +381,20 @@ function validarCodigoEscape() {
   }
 }
 
-// ── Panel helpers ───────────────────────────────────────────
-function mostrarPanelEscape(html) {
-  const p = document.getElementById("esc-panel");
-  if (!p) return;
-  p.innerHTML = html;
-  p.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
-function cerrarPanelEscape() {
-  const p = document.getElementById("esc-panel");
-  if (p) p.innerHTML = "";
+function mostrarFinalEscape() {
+  abrirModalEscape(`
+    <div class="esc-final">
+      <div class="esc-final-icono">🎁</div>
+      <h3 class="esc-modal-titulo esc-final-titulo">¡Misión cumplida!</h3>
+      <p>Has abierto la Caja de los Recuerdos.</p>
+      <p>La familia no necesita soluciones perfectas: necesita
+      <b>presencia, escucha, respeto y dignidad</b>.</p>
+      <p><b>Reto de cierre:</b> escribe en una frase cómo acompañarías a esta familia.</p>
+      <textarea class="esc-reflect" placeholder="Tu respuesta..."></textarea>
+      <div class="esc-acciones" style="justify-content:center">
+        <button type="button" class="era-chip" onclick="renderizarEscapeDuelo()">Volver a jugar</button>
+        <button type="button" class="era-chip" onclick="cerrarModalEscape()">Cerrar</button>
+      </div>
+    </div>
+  `);
 }
