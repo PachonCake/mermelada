@@ -5,7 +5,7 @@
 // ============================================================
 
 // ── Render principal ────────────────────────────────────────
-function renderizarEscapeDuelo() {
+function renderizarScaRoom() {
   if (escapeTimerId) { clearInterval(escapeTimerId); escapeTimerId = null; }
   escapeTiempoRestante = ESCAPE_DURACION_SEG;
   escapeEstado = { resueltos: [false, false, false, false, false], iniciado: false, finalizado: false };
