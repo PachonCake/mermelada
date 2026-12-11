@@ -18,8 +18,8 @@ function renderizarSaludMental() {
     <h2>Salud Mental <span style="font-size:0.6em;color:var(--text-dim)">&lt;&#47;&gt;</span></h2>
     <div class="sm-banner" role="note">
       <p><b>Si hay riesgo inmediato:</b> llama al
-      <a href="tel:911" class="sm-tel">911</a>.
-      Apoyo emocional 24 h: <b>Línea de la Vida</b>
+      <a href="tel:911" class="sm-tel">911</a>. </br>
+      Apoyo emocional 24 h: <br><b>Línea de la Vida</b>
       <a href="tel:8009112000" class="sm-tel">800 911 2000</a> ·
       <b>SAPTEL</b> <a href="tel:5552598121" class="sm-tel">55 5259-8121</a>.</p>
     </div>
