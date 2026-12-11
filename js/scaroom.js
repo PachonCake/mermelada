@@ -14,15 +14,7 @@ function renderizarScaRoom() {
   if (!contenido) return;
 
   contenido.innerHTML = `
-    <h2>Escape Room · La Caja de los Recuerdos</h2>
-    <div class="sm-banner" role="note">
-      <p><b>Misión:</b> la familia Ramírez acaba de perder a don Julián y la caja
-      de sus recuerdos no se abre sin el <b>Código CALMA</b>. Explora los 5 objetos,
-      resuelve cada reto y abre la caja antes de que llegue la familia.
-      Tiempo máximo: <b>12 minutos</b>.</p>
-    </div>
-    <div class="esc-wrap">
-      <div class="esc-head">
+    <h2>La Caja de los Recuerdos</h2>
         <div class="esc-titulo">🗝️ Habitación de los recuerdos</div>
         <div class="esc-hud">
           <div class="esc-timer" id="esc-timer" aria-label="Tiempo restante">12:00</div>
@@ -33,6 +25,14 @@ function renderizarScaRoom() {
             <span class="esc-letra" data-i="3">_</span>
             <span class="esc-letra" data-i="4">_</span>
           </div>
+        <div class="sm-banner" role="note">
+      <p><b>Misión:</b> la familia Ramírez acaba de perder a don Julián y la caja
+      de sus recuerdos no se abre sin el <b>Código CALMA</b>. Explora los 5 objetos,
+      resuelve cada reto y abre la caja antes de que llegue la familia.
+      Tiempo máximo: <b>12 minutos</b>.</p>
+    </div>
+    <div class="esc-wrap">
+      <div class="esc-head">
         </div>
       </div>
       <div class="esc-objetos" id="esc-objetos"></div>
