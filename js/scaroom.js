@@ -75,7 +75,7 @@ const ESCAPE_RETOS = [
 ];
 
 // ── Entrada principal ───────────────────────────────────────
-function renderizarEscapeDuelo() {
+function renderizarScaRoom() {
   limpiarEscape();
 
   escapeTiempoRestante = ESCAPE_DURACION_SEG;
@@ -89,10 +89,10 @@ function renderizarEscapeDuelo() {
   if (!contenido) return;
 
   contenido.innerHTML = `
-    <h2>Escape Room · La Caja de los Recuerdos</h2>
+    <h2>La Caja de los Recuerdos</h2>
     <div class="sm-banner" role="note">
       <p><b>Misión:</b> la familia Ramírez acaba de perder a don Julián y la caja
-      de sus recuerdos no se abre sin el <b>Código CALMA</b>. Explora los 5 objetos,
+      de sus recuerdos no se abre sin el. Explora los 5 objetos,
       resuelve cada reto y abre la caja antes de que llegue la familia.
       Tiempo máximo: <b>12 minutos</b>.</p>
     </div>
