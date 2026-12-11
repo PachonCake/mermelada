@@ -160,6 +160,11 @@ select:focus-visible, label:focus-visible {
   outline-offset: 2px;
 }
 
+/* Quita el flash azul al tocar botones (iOS/Android) */
+button, a, [role="button"], label {
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* ── Capas: nieve (0) < ventana (2) < GIR (3) ─────────────── */
 #nieve {
   position: fixed; 
