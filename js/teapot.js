@@ -3,7 +3,8 @@ function renderizarTeaPot() {
   if (!contenido) return;
 
   contenido.innerHTML = `
-    <h2>ERROR 418</h2>
+    <h2>ERROR 418&excl;</h2>
+    <h3>Oops&excl; I'm just a Teapot</>
     <h5>El protocolo HTCPCP/1.0 dice que esto no es una cafetera</h5>
 
     <div class="teapot-wrap">
