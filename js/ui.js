@@ -182,12 +182,12 @@ function cargar(pagina) {
         herramienta personal y creció hasta convertirse en algo que vale
         la pena compartir.</p>
         <p>Aquí encontrarás un <b>Glosario</b> de terminología médica,
-        una <b>Historia de la Enfermería</b>, una <b>Calculadora</b> de
+        una sección de <b>Historia de la Enfermería</b>, una <b>Calculadora</b> de
         farmacología, un resumen de la <b>NOM-045 e IAAS</b>, y un
         apartado de <b>Salud Mental</b>.</p>
         <p>El proyecto sigue en construcción. Como la ciencia misma:
         nunca del todo terminado, siempre abierto a corrección.</p>
-        <p class="firma">— Ponjoso</p>
+        <p class="firma">— sPonjoso</p>
       `;
       break;
 
