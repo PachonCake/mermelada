@@ -225,6 +225,6 @@ function cargar(pagina) {
     case "nom":           renderizarNom();           break;
 
     default:
-      contenido.innerHTML = `<p>Página no encontrada.</p>`;
+      contenido.innerHTML = `<h2>404</2><h3>Oops&excl;</h3><br><h5>PAGE NOT FOUND</h5>`;
   }
 }
