@@ -1,4 +1,4 @@
-function renderizarSaludMental() {
+function renderizarTeaPot() {
   const contenido = document.getElementById("contenido");
   if (!contenido) return;
 
